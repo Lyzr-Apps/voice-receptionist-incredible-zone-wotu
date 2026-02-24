@@ -1,0 +1,54 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Call / Chat Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist_agent",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699dfcee4b633293936cf887",
+        "agent_type": "voice",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1,
+        "has_knowledge_base": true,
+        "has_voice_config": true,
+        "tools": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_CALENDARS"]
+      },
+      {
+        "id": "business_manager_agent",
+        "type": "Agent",
+        "label": "Business Manager Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699dfcd53b0244b2c2cdedf6",
+        "agent_type": "json",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.4,
+        "top_p": 1,
+        "has_knowledge_base": true,
+        "has_voice_config": false,
+        "tools": []
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "voice_receptionist_agent"},
+      {"source": "input_node", "target": "business_manager_agent"},
+      {"source": "voice_receptionist_agent", "target": "output_node"},
+      {"source": "business_manager_agent", "target": "output_node"}
+    ]
+  }
+}

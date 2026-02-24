@@ -1,0 +1,62 @@
+{
+  "agents": [
+    {
+      "agent_id": "699dfcee4b633293936cf887",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "node_id": "voice_receptionist_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "has_voice_config": true,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": [
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_LIST_CALENDARS"
+          ]
+        }
+      ],
+      "response_schema_file": "response_schemas/voice_receptionist_agent_response.json"
+    },
+    {
+      "agent_id": "699dfcd53b0244b2c2cdedf6",
+      "name": "Business Manager Agent",
+      "type": "json",
+      "node_id": "business_manager_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "has_voice_config": false,
+      "voice_config": null,
+      "tools": [],
+      "response_schema_file": "response_schemas/business_manager_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "699dfcaab45a5c2df18f9a61",
+      "rag_name": "businessfaqskbp4k5",
+      "display_name": "Business FAQs",
+      "description": "Knowledge base containing business FAQs, office information, service descriptions, pricing, hours of operation, and common caller questions for a professional services firm.",
+      "used_by_agents": [
+        "699dfcee4b633293936cf887",
+        "699dfcd53b0244b2c2cdedf6"
+      ]
+    }
+  ],
+  "schedules": []
+}

@@ -1,0 +1,18 @@
+{
+  "agent_name": "Business Manager Agent",
+  "agent_id": "699dfcd53b0244b2c2cdedf6",
+  "description": "Chat-based assistant for the business owner to review call transcripts and logs, get summaries of call activity, and receive guidance on updating FAQ content and booking rules.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string",
+    "action_taken": "string",
+    "details": "string"
+  },
+  "example_response": {
+    "response": "The agent's response message",
+    "action_taken": "What action was performed (summary_provided, guidance_given, faq_suggested, metrics_reported, improvement_suggested)",
+    "details": "Additional details about what was analyzed or recommended"
+  }
+}
